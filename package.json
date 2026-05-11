@@ -1,0 +1,219 @@
+{
+  "name": "mica-language",
+  "displayName": "MICA Language",
+  "description": "Поддержка языка MICA: подсветка синтаксиса, автодополнение, подсказки, запуск программ",
+  "version": "1.0.0",
+  "publisher": "micha-medici",
+  "icon": "icons/mica-icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ilyacartwright/mica-vs.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Formatters"
+  ],
+  "keywords": ["mica", "русский", "russian", "temporal", "programming language"],
+  "activationEvents": [
+    "onLanguage:mica"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "mica",
+        "aliases": ["MICA", "mica"],
+        "extensions": [".mica"],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/mica-icon.png",
+          "dark": "./icons/mica-icon.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "mica",
+        "scopeName": "source.mica",
+        "path": "./syntaxes/mica.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "mica",
+        "path": "./snippets/mica.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "mica.run",
+        "title": "▶ Запустить файл MICA",
+        "category": "MICA",
+        "icon": "$(play)"
+      },
+      {
+        "command": "mica.runRepl",
+        "title": "Открыть MICA REPL",
+        "category": "MICA",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "mica.showTokens",
+        "title": "Показать токены (отладка)",
+        "category": "MICA",
+        "icon": "$(symbol-keyword)"
+      },
+      {
+        "command": "mica.showAst",
+        "title": "Показать AST дерево (отладка)",
+        "category": "MICA",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "mica.selectInterpreter",
+        "title": "Выбрать интерпретатор MICA",
+        "category": "MICA",
+        "icon": "$(settings-gear)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "mica.run",
+        "key": "f5",
+        "when": "editorLangId == mica && !inDebugMode"
+      },
+      {
+        "command": "mica.run",
+        "key": "ctrl+f5",
+        "when": "editorLangId == mica"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "mica.run",
+          "when": "editorLangId == mica",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "mica.run",
+          "when": "editorLangId == mica",
+          "group": "mica@1"
+        },
+        {
+          "command": "mica.showTokens",
+          "when": "editorLangId == mica",
+          "group": "mica@2"
+        },
+        {
+          "command": "mica.showAst",
+          "when": "editorLangId == mica",
+          "group": "mica@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "mica.run",
+          "when": "resourceExtname == .mica",
+          "group": "mica"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "MICA",
+      "properties": {
+        "mica.interpreterPath": {
+          "type": "string",
+          "default": "",
+          "description": "Путь к mica.py или исполняемому файлу mica. Если пусто — ищется автоматически."
+        },
+        "mica.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Путь к Python (используется если mica.py запускается через python)"
+        },
+        "mica.runInTerminal": {
+          "type": "boolean",
+          "default": true,
+          "description": "Запускать программы в терминале (ИСТИНА) или в панели вывода (ЛОЖЬ)"
+        },
+        "mica.clearOutputBeforeRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Очищать панель вывода перед каждым запуском"
+        },
+        "mica.showTokensOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Показывать токены при сохранении файла (для отладки)"
+        },
+        "mica.enableDiagnostics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Подчёркивать синтаксические ошибки в редакторе"
+        },
+        "mica.diagnosticsDelay": {
+          "type": "number",
+          "default": 500,
+          "description": "Задержка в мс перед проверкой синтаксиса"
+        }
+      }
+    },
+    "colors": [
+      {
+        "id": "mica.temporalKeyword",
+        "description": "Цвет темпоральных ключевых слов (ЛЕТОПИСЬ, СОБЫТИЕ, ВЕРНУТЬСЯ_К)",
+        "defaults": {
+          "dark": "#FF9F43",
+          "light": "#E17055",
+          "highContrast": "#FF9F43"
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "mica",
+        "owner": "mica",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^.*\\(строка (\\d+)\\)$",
+          "line": 1
+        }
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "mica",
+        "required": ["file"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Файл .mica для запуска"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MICA",
+  "scopeName": "source.mica",
+  "fileTypes": ["mica"],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#fstrings" },
+    { "include": "#strings" },
+    { "include": "#temporal-keywords" },
+    { "include": "#branch-keywords" },
+    { "include": "#control-keywords" },
+    { "include": "#declaration-keywords" },
+    { "include": "#logical-operators" },
+    { "include": "#boolean-values" },
+    { "include": "#builtin-functions" },
+    { "include": "#numbers" },
+    { "include": "#operators" },
+    { "include": "#punctuation" },
+    { "include": "#identifiers" }
+  ],
+  "repository": {
+
+    "comments": {
+      "name": "comment.line.double-slash.mica",
+      "match": "//.*$"
+    },
+
+    "fstrings": {
+      "name": "string.interpolated.mica",
+      "patterns": [
+        {
+          "name": "string.interpolated.double.mica",
+          "begin": "[фf]\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.mica" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.mica" }
+          },
+          "patterns": [
+            { "include": "#fstring-escape" },
+            { "include": "#fstring-interpolation" }
+          ]
+        },
+        {
+          "name": "string.interpolated.single.mica",
+          "begin": "[фf]'",
+          "end": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.mica" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.mica" }
+          },
+          "patterns": [
+            { "include": "#fstring-escape" },
+            { "include": "#fstring-interpolation" }
+          ]
+        }
+      ]
+    },
+
+    "fstring-escape": {
+      "name": "constant.character.escape.mica",
+      "match": "\\\\[ntr\\\\\"']"
+    },
+
+    "fstring-interpolation": {
+      "name": "meta.interpolation.mica",
+      "begin": "\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.interpolation.begin.mica" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.interpolation.end.mica" }
+      },
+      "patterns": [
+        { "include": "#temporal-keywords" },
+        { "include": "#control-keywords" },
+        { "include": "#boolean-values" },
+        { "include": "#builtin-functions" },
+        { "include": "#numbers" },
+        { "include": "#operators" },
+        { "include": "#strings" },
+        { "include": "#identifiers" }
+      ]
+    },
+
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.mica",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.mica" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.mica" }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.mica",
+              "match": "\\\\[ntr\\\\\"']"
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.mica",
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.mica" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.mica" }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.mica",
+              "match": "\\\\[ntr\\\\\"']"
+            }
+          ]
+        }
+      ]
+    },
+
+    "temporal-keywords": {
+      "comment": "Темпоральные ключевые слова — уникальная фича MICA",
+      "patterns": [
+        {
+          "name": "keyword.control.temporal.mica storage.type.mica",
+          "match": "\\b(ЛЕТОПИСЬ|СОБЫТИЕ|ВЕРНУТЬСЯ_К)\\b"
+        }
+      ]
+    },
+
+    "branch-keywords": {
+      "comment": "Ветки — параллельные таймлайны",
+      "patterns": [
+        {
+          "name": "keyword.control.branch.mica",
+          "match": "\\b(ВЕТКА|СЛИТЬ_ВЕТКИ)\\b"
+        }
+      ]
+    },
+
+    "control-keywords": {
+      "comment": "Управляющие конструкции",
+      "patterns": [
+        {
+          "name": "keyword.control.mica",
+          "match": "\\b(АЩЕ|ИНАЧЕ|ПОКУДА|ДЛЯ|ПРЕРВАТЬ|ДАЛЕЕ|ВЕРНУТЬ|ПРОБОВАТЬ|ПОЙМАТЬ|НАКОНЕЦ)\\b"
+        },
+        {
+          "name": "keyword.operator.membership.mica",
+          "match": "\\b(В|СОДЕРЖИТСЯ)\\b"
+        }
+      ]
+    },
+
+    "declaration-keywords": {
+      "comment": "Объявление имён",
+      "patterns": [
+        {
+          "name": "keyword.declaration.mica storage.type.function.mica",
+          "match": "\\b(РИТУАЛ|ЛЯМБДА)\\b"
+        },
+        {
+          "name": "keyword.other.mica",
+          "match": "\\b(ПОДКЛЮЧИТЬ|ИЗ|КАК|ГЛОБАЛЬНАЯ)\\b"
+        }
+      ]
+    },
+
+    "logical-operators": {
+      "name": "keyword.operator.logical.mica",
+      "match": "\\b(И|ИЛИ|НЕ)\\b"
+    },
+
+    "boolean-values": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.true.mica",
+          "match": "\\bИСТИНА\\b"
+        },
+        {
+          "name": "constant.language.boolean.false.mica",
+          "match": "\\bЛОЖЬ\\b"
+        },
+        {
+          "name": "constant.language.null.mica",
+          "match": "\\bНИЧТО\\b"
+        }
+      ]
+    },
+
+    "builtin-functions": {
+      "comment": "Встроенные функции — всегда доступны без импорта",
+      "patterns": [
+        {
+          "comment": "Вывод и ввод",
+          "name": "support.function.builtin.io.mica",
+          "match": "\\b(СКАЗАТЬ|НАПИСАТЬ|ВВОД|ОЧИСТИТЬ)\\b"
+        },
+        {
+          "comment": "Типы и конвертация",
+          "name": "support.function.builtin.type.mica",
+          "match": "\\b(ТЕКСТ|ЧИСЛО|ЦЕЛОЕ|БУЛЕВО|ТИП|ЧИСЛО_ЛИ)\\b"
+        },
+        {
+          "comment": "Коллекции",
+          "name": "support.function.builtin.collection.mica",
+          "match": "\\b(ДЛИНА|ДИАПАЗОН|ДОБАВИТЬ|ВСТАВИТЬ|УДАЛИТЬ|СОДЕРЖИТ|СОРТИРОВАТЬ|ПЕРЕВЕРНУТЬ|УНИКАЛЬНЫЕ|СУММА|МАКС|МИН|КОПИЮ|ИНДЕКС_В|КОЛИЧЕСТВО)\\b"
+        },
+        {
+          "comment": "Словари",
+          "name": "support.function.builtin.dict.mica",
+          "match": "\\b(КЛЮЧИ|ЗНАЧЕНИЯ|ЭЛЕМЕНТЫ|СЛОВАРЬ|ИМЕЕТ_КЛЮЧ|ПОЛУЧИТЬ|УДАЛИТЬ_КЛЮЧ|СЛИТЬ_СЛ)\\b"
+        },
+        {
+          "comment": "Строки",
+          "name": "support.function.builtin.string.mica",
+          "match": "\\b(БУКВЫ|СОЕДИНИТЬ|РАЗБИТЬ|ЗАМЕНИТЬ|ВЕРХНИЙ|НИЖНИЙ|ОБРЕЗАТЬ|НАЧИНАЕТСЯ|ЗАКАНЧИВАЕТСЯ|НАЙТИ|КОД|СИМВОЛ|ШАБЛОН|СОВПАДЕНИЯ|ЗАМЕНИТЬ_РЕГ)\\b"
+        },
+        {
+          "comment": "Функциональные",
+          "name": "support.function.builtin.functional.mica",
+          "match": "\\b(КАРТА|ФИЛЬТР|СВЁРТКА|ПЕРЕЧИСЛИТЬ|ЗИПП|ЛЮБОЙ|КАЖДЫЙ|ПРИМЕНИТЬ)\\b"
+        },
+        {
+          "comment": "Математика",
+          "name": "support.function.builtin.math.mica",
+          "match": "\\b(КОРЕНЬ|АБС|ОКРУГЛИТЬ|ПОЛ|ПОТОЛОК|СТЕПЕНЬ|ЛОГ|СИНУС|КОСИНУС|ТАНГЕНС|АРКСИНУС|АРККОСИНУС|АРКТАНГЕНС|ФАКТОРИАЛ|НОД|ГИПОТЕНУЗА|ЗНАК|РАДИАНЫ|ГРАДУСЫ)\\b"
+        },
+        {
+          "comment": "Случайность",
+          "name": "support.function.builtin.random.mica",
+          "match": "\\b(СЛУЧАЙНОЕ|СЛУЧАЙНЫЙ|СЛУЧАЙНОЕ_ВЕЩ|ПЕРЕМЕШАТЬ|СЛУЧ_СЕМЯ)\\b"
+        },
+        {
+          "comment": "Файлы",
+          "name": "support.function.builtin.file.mica",
+          "match": "\\b(ЧИТАТЬ_ФАЙЛ|ЗАПИСАТЬ_ФАЙЛ|ДОБАВИТЬ_В_ФАЙЛ|ФАЙЛ_СУЩЕСТВУЕТ|СПИСОК_ФАЙЛОВ|УДАЛИТЬ_ФАЙЛ|РАЗМЕР_ФАЙЛА|СОЗДАТЬ_ПАПКУ|ПУТЬ_СОЕДИНИТЬ|ПАПКА_ФАЙЛА|ИМЯ_ФАЙЛА|АБС_ПУТЬ)\\b"
+        },
+        {
+          "comment": "Время",
+          "name": "support.function.builtin.time.mica",
+          "match": "\\b(ВРЕМЯ_МЕТКА|ВРЕМЯ_ПАУЗА|ДАТА_СЕЙЧАС|ДАТА_ФОРМАТ)\\b"
+        },
+        {
+          "comment": "JSON",
+          "name": "support.function.builtin.json.mica",
+          "match": "\\b(В_JSON|ИЗ_JSON)\\b"
+        },
+        {
+          "comment": "Темпоральные",
+          "name": "support.function.builtin.temporal.mica",
+          "match": "\\b(ИСТОРИЯ|СОБЫТИЯ)\\b"
+        },
+        {
+          "comment": "Система",
+          "name": "support.function.builtin.system.mica",
+          "match": "\\b(ВЫХОД|СИС_КОМАНДА|АРГ|СРЕДА|ТЕК_ПАПКА|ПЛАТФОРМА)\\b"
+        }
+      ]
+    },
+
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.mica",
+          "match": "\\b0[xX][0-9a-fA-F][0-9a-fA-F_]*\\b"
+        },
+        {
+          "name": "constant.numeric.float.mica",
+          "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*\\b"
+        },
+        {
+          "name": "constant.numeric.integer.mica",
+          "match": "\\b[0-9][0-9_]*\\b"
+        }
+      ]
+    },
+
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.mica",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.augmented.mica",
+          "match": "\\+=|-=|\\*=|/="
+        },
+        {
+          "name": "keyword.operator.assignment.mica",
+          "match": "(?<![=!<>])=(?!=)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.mica",
+          "match": "\\*\\*|\\*|/|%|\\+|-"
+        }
+      ]
+    },
+
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.definition.block.mica",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.separator.mica",
+          "match": ","
+        },
+        {
+          "name": "punctuation.accessor.mica",
+          "match": "\\."
+        },
+        {
+          "name": "punctuation.brackets.round.mica",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.brackets.square.mica",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.brackets.curly.mica",
+          "match": "[{}]"
+        }
+      ]
+    },
+
+    "identifiers": {
+      "name": "variable.other.mica",
+      "match": "[А-Яа-яЁёA-Za-z_][А-Яа-яЁёA-Za-z0-9_]*"
+    }
+  }
+}
